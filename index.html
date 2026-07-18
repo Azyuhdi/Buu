@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <!-- Pengaturan karakter -->
+    <meta charset="UTF-8">
+
+    <!-- Agar responsif di HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul tab browser -->
+    <title>Untuk Buu 🤍</title>
+
+    <style>
+
+        /*  VARIABEL WARNA */
+        :root{
+            --bg:#fff5f7;
+            --card:#ffffff;
+            --text:#333333;
+            --accent:#ff5c8a;
+        }
+
+        /*  BODY */
+        body{
+            font-family:Segoe UI,sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            margin:0;
+            padding:20px;
+            transition:.3s;
+        }
+
+        /* Container utama */
+        .container{
+            max-width:800px;
+            margin:auto;
+        }
+
+        /* Card */
+        .card{
+            background:var(--card);
+            border-radius:20px;
+            padding:25px;
+            margin-bottom:20px;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        }
+
+        h1,h2{
+            text-align:center;
+        }
+
+        /* BUTTON MOOD */
+
+.mood-buttons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.mood-buttons button{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ffdbe7,#ffeef3);
+    color:#444;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 5px 12px rgba(255,92,138,.15);
+}
+
+.mood-buttons button:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(135deg,#ffb8cf,#ffd9e6);
+}
+
+.mood-buttons button:active{
+    transform:scale(.98);
+}
+
+@media(max-width:600px){
+    .mood-buttons{
+        grid-template-columns:1fr;
+    }
+}
+        /* LOGIN SCREEN */
+        #loginScreen{
+            position:fixed;
+            inset:0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#fff5f7;
+            z-index:9999;
+        }
+
+        .login-box{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+        }
+
+        .login-box input{
+            padding:10px;
+            width:250px;
+            margin-top:10px;
+        }
+
+        /* Pesan harian */
+        #dailyMessage{
+            background:#fff7fa;
+            padding:15px;
+            border-radius:10px;
+            margin-top:15px;
+            text-align:center;
+        }
+
+        /* Mood result */
+        #result{
+            margin-top:15px;
+            padding:15px;
+            border-radius:10px;
+            background:#f7f7f7;
+        }
+
+        /*  PLAYLIST */
+
+.playlist-box{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+
+.playlist-box select{
+    width:100%;
+    padding:14px 16px;
+    border:2px solid #ffd3e0;
+    border-radius:12px;
+    background:#fff7fa;
+    color:#444;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+}
+
+.playlist-box select:hover{
+    border-color:#ff8eb3;
+}
+
+.playlist-box select:focus{
+    border-color:#ff5c8a;
+    box-shadow:0 0 0 4px rgba(255,92,138,.15);
+}
+
+.playlist-box audio{
+    width:100%;
+}
+
+/* CAT CARD */
+
+.cat-box{
+    margin-top:25px;
+    text-align:center;
+    background:#fff7fa;
+    padding:20px;
+    border-radius:20px;
+}
+
+#catMessage{
+    margin-top:20px;
+    font-size:16px;
+    color:#555;
+    font-weight:500;
+}
+
+@keyframes floatCat{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+@keyframes blink{
+
+    0%,95%,100%{
+        transform:scaleY(1);
+    }
+
+    97%{
+        transform:scaleY(.1);
+    }
+
+}
+
+.cat-face{
+
+    width:160px;
+
+    height:140px;
+
+    background:white;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    position:relative;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+    animation:floatCat 3s infinite ease-in-out;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.ear{
+
+    width:35px;
+
+    height:35px;
+
+    background:white;
+
+    position:absolute;
+
+    top:-10px;
+
+    transform:rotate(45deg);
+
+    animation:earMove 2s infinite alternate;
+
+}
+
+.left-ear{
+
+    left:18px;
+
+}
+
+.right-ear{
+
+    right:18px;
+
+}
+
+.eye{
+
+    width:12px;
+
+    height:12px;
+
+    background:#333;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:50px;
+
+    transition:transform .1s linear;
+
+}
+
+.left-eye{
+
+    left:45px;
+
+}
+
+.right-eye{
+
+    right:45px;
+
+}
+
+.nose{
+
+    width:12px;
+
+    height:10px;
+
+    background:pink;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:78px;
+
+    left:74px;
+
+}
+
+.mouth{
+
+    width:20px;
+
+    height:10px;
+
+    border-bottom:2px solid #444;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:90px;
+
+    left:70px;
+
+}
+
+.paw{
+
+    position:absolute;
+
+    font-size:28px;
+
+    bottom:-12px;
+
+}
+
+.left-paw{
+
+    left:30px;
+
+    animation:wave 2s infinite;
+
+}
+
+.right-paw{
+
+    right:30px;
+
+}
+
+.tail{
+
+    width:60px;
+
+    height:12px;
+
+    background:white;
+
+    position:absolute;
+
+    right:-35px;
+
+    bottom:25px;
+
+    border-radius:20px;
+
+    transform-origin:left;
+
+    animation:tail 1s infinite alternate;
+
+}
+
+#speechBubble{
+
+    display:none;
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:20px;
+
+    width:180px;
+
+    margin:auto;
+
+    margin-bottom:15px;
+
+    box-shadow:0 5px 10px rgba(0,0,0,.1);
+
+}
+
+.heart{
+    position:fixed;
+    pointer-events:none;
+    color:#ff5c8a;
+    font-size:24px;
+    animation:fly 2s forwards;
+    z-index:999;
+}
+
+@keyframes fly{
+
+    from{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-120px) scale(1.8);
+    }
+
+}
+
+@keyframes tail{
+
+    from{
+
+        transform:rotate(-15deg);
+
+    }
+
+    to{
+
+        transform:rotate(15deg);
+
+    }
+
+}
+
+@keyframes wave{
+
+    50%{
+
+        transform:rotate(-20deg);
+
+    }
+
+}
+
+@keyframes earMove{
+
+    from{
+
+        transform:rotate(45deg);
+
+    }
+
+    to{
+
+        transform:rotate(35deg);
+
+    }
+
+}
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- ===========================
+     LOGIN PASSWORD
+=========================== -->
+
+<div id="loginScreen">
+
+    <div class="login-box">
+
+        <h2>🤍 Private Space</h2>
+
+        <p>
+            Masukkan password rahasia
+        </p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Password">
+
+        <br><br>
+
+        <button onclick="checkPassword()">
+            Masuk
+        </button>
+
+    </div>
+
+</div>
+
+<!-- KONTEN UTAMA -->
+
+<div id="mainContent" style="display:none;">
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="card">
+
+            <h1>🤍 Untuk Buu Ayunda</h1>
+
+            <p style="text-align:center">
+
+                Website kecil yang dibuat khusus
+                untuk menemani hari-harimu selama magang hehe.
+
+            </p>
+
+           
+
+           <div class="cat-box">
+
+    <div id="speechBubble">
+        Meow~ 🤍
+    </div>
+
+    <div class="cat-face" id="cat">
+
+        <div class="ear left-ear"></div>
+        <div class="ear right-ear"></div>
+
+        <div class="eye left-eye"></div>
+        <div class="eye right-eye"></div>
+
+        <div class="nose"></div>
+
+        <div class="mouth"></div>
+
+        <div class="paw left-paw">🐾</div>
+        <div class="paw right-paw">🐾</div>
+
+        <div class="tail"></div>
+
+    </div>
+
+    <p id="catMessage">
+        Klik aku ya 🤍
+    </p>
+
+</div>
+            <h1>Pesan Hari ini</h1>
+            <!-- Pesan harian -->
+            <div id="dailyMessage"></div>
+
+        </div>
+
+       <!-- MOOD -->
+<div class="card">
+
+    <h2>Bagaimana Perasaanmu?</h2>
+
+    <div class="mood-buttons">
+
+        <button onclick="showMood('capek')">
+            😔 Aku Lagi Capek
+        </button>
+
+        <button onclick="showMood('kangen')">
+            🥺 Aku Lagi Kangen
+        </button>
+
+        <button onclick="showMood('senang')">
+            😊 Aku Lagi Senang
+        </button>
+
+        <button onclick="showMood('tidur')">
+            🌙 Sebelum Tidur
+        </button>
+
+    </div>
+
+    <div id="result">
+        Klik salah satu tombol 🤍
+    </div>
+
+</div>
+        <div class="card">
+
+    <h2>🎵 Playlist Untuk Kamu</h2>
+
+    <div class="playlist-box">
+
+        <select id="songSelect">
+
+            <option value="music/Berapa Kali Kita Akan Saling Memaafkan.mp3">
+                🌸 Berapa Kali Kita Akan Saling Memaafkan - Pamungkas
+            </option>
+
+            <option value="music/Closure.mp3">
+                🌸 Closure - Pamungkas
+            </option>
+
+            <option value="music/Modern Love.mp3">
+                🌸 Modern Love - Pamungkas
+            </option>
+
+            <option value="music/Monolog.mp3">
+                🌸 Monolog - Pamungkas
+            </option>
+
+            <option value="music/Outro ll.mp3">
+                🌸 Outro ll - Pamungkas
+            </option>
+
+            <option value="music/THANK YOU 4 LOVIN' ME.mp3">
+                🌸 THANK YOU 4 LOVIN' ME - Paul Partohap
+            </option>
+
+            <option value="music/semesta.mp3">
+                🌸 Semesta - Maliq & D'Essentials
+            </option>
+
+        </select>
+
+        <audio id="audioPlayer" controls></audio>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<script>
+
+    /* PASSWORD LOGIN */
+
+    function checkPassword(){
+
+        const password =
+        document.getElementById(
+            "passwordInput"
+        ).value;
+
+        /* Ganti password sesuai keinginan */
+        if(password === "semesta"){
+
+            document.getElementById(
+                "loginScreen"
+            ).style.display = "none";
+
+            document.getElementById(
+                "mainContent"
+            ).style.display = "block";
+
+        }else{
+
+            alert(
+                "Password salah 🤍"
+            );
+
+        }
+
+    }
+    
+  /* KUCING LUCU */
+
+const catMessages = [
+    "🤍 Meow~ Semoga harimu menyenangkan yaa buu.",
+    "🌸 Jangan lupa makan hari ini yaa.",
+    "☕ Capek? Istirahat sebentar juga nggakpapa kok buu.",
+    "😊 Kamu hebat, tetap semangat!",
+    "💖 Aku selalu bangga sama kamuu.",
+    "🫶 Jangan lupa senyum hari ini.",
+    "🌙 Kalau sudah malam jangan begadang ya."
+];
+
+// Pesan berubah setiap hari
+const todayCat = new Date().getDate();
+
+document.getElementById("catMessage").innerHTML =
+catMessages[todayCat % catMessages.length];
+
+
+// Klik kucing untuk mengganti pesan
+const cat = document.querySelector(".cat-face");
+
+cat.addEventListener("click", function(e){
+
+    // Ganti pesan secara acak
+    const random =
+    Math.floor(Math.random() * catMessages.length);
+
+    document.getElementById("catMessage").innerHTML =
+    catMessages[random];
+
+    // Efek membesar
+    cat.style.transform = "scale(1.1)";
+
+    setTimeout(function(){
+        cat.style.transform = "scale(1)";
+    },200);
+
+    // Efek hati beterbangan
+    for(let i=0;i<10;i++){
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML="💖";
+
+        heart.style.left=
+        (e.clientX+(Math.random()*120-60))+"px";
+
+        heart.style.top=
+        (e.clientY+(Math.random()*80-40))+"px";
+
+        heart.style.fontSize=
+        (18+Math.random()*18)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },2000);
+
+    }
+
+});
+
+    /* PESAN HARIAN */
+
+   const dailyMessages = [
+    "🌷 Selamat hari Minggu! Hari ini waktunya istirahat. Semoga harimu menyenangkan yaa 🤍", // Minggu
+    "💼 Semangat magangnya hari ini! Jangan lupa sarapan dan semoga semuanya lancar 🤍", // Senin
+    "🌸 Selamat hari Selasa. Semoga pekerjaan hari ini terasa lebih ringan.", // Selasa
+    "☕ Hari Rabu nih, semangat yaa. Sedikit lagi menuju akhir pekan 😊", // Rabu
+    "✨ Kamis semangat! Aku selalu mendoakan semoga harimu menyenangkan.", // Kamis
+    "🎉 Yeay, hari Jumat! Semangat menyelesaikan pekerjaan hari ini yaa 🤍", // Jumat
+    "😴 Selamat hari Sabtu! Saatnya menikmati hari libur. Jangan lupa istirahat dan tetap makan ya 🤍" // Sabtu
+];
+
+// Mengambil hari saat ini
+// 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+const today = new Date().getDay();
+
+// Menampilkan pesan sesuai hari
+document.getElementById("dailyMessage").innerHTML =
+    dailyMessages[today];
+
+    /* PESAN MOOD */
+
+    const moodMessages = {
+
+        capek:[
+            "Istirahat sebentar yaa buu 🤍",
+            "Kamu sudah berusaha keras."
+        ],
+
+        kangen:[
+            "Aku juga kangen.",
+            "Sabar yaa, ada saatnya kita bisa ketemu maybe hehe."
+        ],
+
+        senang:[
+            "Aku juga ikut senang  😊"
+        ],
+
+        tidur:[
+            "Selamat tidur buu, Good Night 🤍"
+            
+        ]
+
+    };
+
+    function showMood(type){
+
+    const arr = moodMessages[type];
+
+    const random =
+    arr[Math.floor(Math.random()*arr.length)];
+
+    document.getElementById("result").innerHTML =
+    random;
+
+    const bubble =
+    document.getElementById("speechBubble");
+
+    switch(type){
+
+        case "capek":
+
+            bubble.innerHTML="🥺 Meow... sini aku temenin ya.";
+
+            cat.style.transform="scale(.95)";
+
+            break;
+
+        case "kangen":
+
+            bubble.innerHTML="💖 Aku juga kangen...";
+
+            cat.style.transform="scale(1.08)";
+
+            // hati keluar banyak
+            for(let i=0;i<15;i++){
+
+                setTimeout(()=>{
+
+                    const heart=document.createElement("div");
+
+                    heart.className="heart";
+
+                    heart.innerHTML="💕";
+
+                    heart.style.left=
+                    (window.innerWidth/2+
+                    (Math.random()*180-90))+"px";
+
+                    heart.style.top=
+                    (250+Math.random()*50)+"px";
+
+                    document.body.appendChild(heart);
+
+                    setTimeout(()=>{
+                        heart.remove();
+                    },2000);
+
+                },i*80);
+
+            }
+
+            break;
+
+        case "senang":
+
+            bubble.innerHTML="😸 Yeayy!! Aku ikut senang.";
+
+            cat.style.transform="rotate(-8deg)";
+
+            break;
+
+        case "tidur":
+
+            bubble.innerHTML="😴 Selamat tidur ya...";
+
+            cat.style.transform="scale(.9)";
+
+            break;
+
+    }
+
+    bubble.style.display="block";
+
+    setTimeout(()=>{
+
+        bubble.style.display="none";
+
+        cat.style.transform="";
+
+    },2500);
+
+}
+
+    /*  PLAYLIST */
+
+    const player =
+    document.getElementById(
+        "audioPlayer"
+    );
+
+    const select =
+    document.getElementById(
+        "songSelect"
+    );
+
+    player.src =
+    select.value;
+
+    select.addEventListener(
+        "change",
+        function(){
+
+            player.src =
+            this.value;
+
+            player.play();
+
+        }
+    );
+
+    // Lagu pertama
+player.src = select.value;
+
+// Ganti lagu manual
+select.addEventListener("change", function(){
+
+    player.src = this.value;
+
+    player.play();
+
+});
+
+// Otomatis lanjut ke lagu berikutnya secara acak
+player.addEventListener("ended", function(){
+
+    let random = Math.floor(
+        Math.random() * select.options.length
+    );
+
+    select.selectedIndex = random;
+
+    player.src = select.value;
+
+    player.play();
+
+});
+
+    const eyes = document.querySelectorAll(".eye");
+
+document.addEventListener("mousemove", (e)=>{
+
+    eyes.forEach(eye=>{
+
+        const rect = eye.getBoundingClientRect();
+
+        const eyeX = rect.left + rect.width/2;
+        const eyeY = rect.top + rect.height/2;
+
+        const angle = Math.atan2(
+            e.clientY-eyeY,
+            e.clientX-eyeX
+        );
+
+        const distance = 4;
+
+        const x = Math.cos(angle)*distance;
+        const y = Math.sin(angle)*distance;
+
+        eye.style.transform=`translate(${x}px,${y}px)`;
+
+    });
+
+});
+
+
+
+</script>
+
+</body>
+</html>
